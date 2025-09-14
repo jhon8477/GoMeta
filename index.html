@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitour | Portal de Turismo del Meta</title>
+    
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS (para utilidades) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Leaflet.js (Mapa) y Plugins -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos específicos que no están en el CSS principal */
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+        .day-cell { transition: all 0.3s ease; position: relative; aspect-ratio: 1/1; }
+        .day-cell:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .event-dot { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 50%; background-color: var(--primary); }
+        #event-modal, #calendario-modal-container, #rutas-modal-container, #modal-container { transition: opacity 0.3s ease, visibility 0.3s; }
+        #modal-content { transition: transform 0.3s ease; }
+        .description { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+        .route-stop.is-active h2 { color: var(--primary); }
+        .route-stop.is-active .icon-circle { transform: scale(1.1); box-shadow: 0 0 0 4px rgba(122, 183, 48, 0.3); }
+        .route-nav-btn.active { background-color: var(--primary); color: white; }
+        .tab-button-rutas.active { border-bottom-color: var(--primary); color: var(--primary); }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-light pt-3 hidden lg:block">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center text-sm">
+                <div class="flex items-center space-x-4">
+                    <p><i class="fa fa-envelope mr-2 text-primary"></i>demet.gutur@policia.gov.co</p>
+                    <p class="text-body px-3">|</p>
+                    <p><i class="fa fa-phone-alt mr-2 text-primary"></i>(608) 6726911 Ext. 140</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <a class="text-primary px-3" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="text-primary px-3" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="text-primary px-3" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!--Navbar Start -->
+      <header class="container-fluid position-relative nav-bar p-0">
+    <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 999;">
+      <nav class="navbar navbar-expand-lg flex items-center justify-between py-3 lg:py-0 pl-3 lg:pl-5">
+       
+	   <a href="#inicio" class="navbar-brand">
+          <h1 class="m-0 text-primary uppercase text-2xl md:text-3xl tracking-wider">
+  <i class="fa fa-map-marked-alt mr-2"></i>GOMeta
+</h1>
+        </a>
+        
+        <!-- BOTÓN HAMBURGUESA CON ANIMACIÓN -->
+        <button id="mobile-menu-button" type="button" class="lg:hidden w-10 h-10 relative focus:outline-none z-[1000]">
+          <div class="block w-7 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <span class="block absolute h-0.5 w-7 bg-current transform transition duration-500 ease-in-out" id="line1"></span>
+            <span class="block absolute h-0.5 w-7 bg-current transform transition duration-500 ease-in-out mt-2" id="line2"></span>
+            <span class="block absolute h-0.5 w-7 bg-current transform transition duration-500 ease-in-out mt-4" id="line3"></span>
+          </div>
+        </button>
+
+        <div class="hidden lg:flex w-full justify-between" id="navbarCollapse">
+          <div class="navbar-nav ml-auto py-0">
+            <a href="#inicio" class="nav-item nav-link">Inicio</a>
+            <a href="#destinos" class="nav-item nav-link">Destinos</a>
+            <a href="#recomendaciones" class="nav-item nav-link">Recomendaciones</a>
+            <!-- botones que parecen links -->
+            <button id="calendario-button" class="nav-link btn-like">Calendario</button>
+            <button id="rutas-button" class="nav-link btn-like relative">
+              Rutas Turísticas
+              <span id="ruta-counter">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Menú móvil (oculto, ahora usamos el panel lateral) -->
+      <div id="mobile-menu" class="hidden lg:hidden">
+      </div>
+    </div>
+  </header>
+    <!--Navbar End -->
+	
+	<!-- INICIO: Menú Lateral Deslizante -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-[998] hidden opacity-0 transition-opacity duration-300 ease-in-out"></div>
+    <div id="side-menu" class="fixed top-0 left-0 h-full w-72 bg-footer-dark shadow-lg z-[999] p-6 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Botón para cerrar el menú -->
+        <button id="close-side-menu-button" class="absolute top-4 right-4 text-white text-2xl hover:text-primary transition-colors">
+            <i class="fa fa-times"></i>
+        </button>
+        <nav class="flex flex-col space-y-4 text-white mt-10">
+            <h2 class="text-2xl font-bold text-primary mb-4">Navegación</h2>
+            <a href="#inicio" class="side-menu-link text-lg hover:text-primary transition-colors">Inicio</a>
+            <a href="#destinos" class="side-menu-link text-lg hover:text-primary transition-colors">Destinos</a>
+            <a href="#recomendaciones" class="side-menu-link text-lg hover:text-primary transition-colors">Recomendaciones</a>
+            <button id="calendario-button-side" class="side-menu-link text-lg text-left hover:text-primary transition-colors">Calendario</button>
+            <button id="rutas-button-side" class="side-menu-link text-lg text-left hover:text-primary transition-colors">Rutas Turísticas</button>
+        </nav>
+    </div>
+    <!-- FIN: Menú Lateral Deslizante -->
+
+    <main>
+        <!-- RESTAURADO: Banner de video original -->
+        <section id="inicio" class="relative h-[60vh] md:h-[90vh] flex items-center justify-center text-center overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full z-[-1]">
+                <video poster="assets/ponal1.jpg" class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover" autoplay loop muted playsinline>
+                    <source src="assets/banner-video.mp4" type="video/mp4"> Tu navegador no soporta videos HTML5.
+                </video>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-full bg-black/50"></div>
+            <div class="relative z-10 p-6 text-white text-center" style="max-width: 900px;">
+                <h2 class="text-primary font-bold uppercase tracking-widest mb-2">Explora el Llano</h2>
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-4 leading-tight text-white text-shadow-lg">DESCUBRE <span id="typed-text"></span></h1>
+                <p class="mb-8 text-base md:text-lg text-gray-200">Descubre la magia de los Llanos Orientales. Un destino lleno de naturaleza, cultura y aventura te espera.</p>
+                <a href="#destinos" class="btn btn-primary py-3 px-5">¡Empezar ahora!</a>
+            </div>
+        </section>
+        <!-- Fin del Banner de video -->
+
+       
+
+<!-- SECCIÓN DE DESTACADOS (Destinos) -->
+<section id="destinos" class="py-20">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-12">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Destinos</h6>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-dark">Explora los Atractivos del Meta</h1>
+            <p class="text-gray-600 mt-2">Lugares que te robarán el aliento y crearán recuerdos para toda la vida.</p>
+        </div>
+        
+        <div id="tabs-container" class="flex flex-wrap justify-center gap-2 md:gap-3 mb-10">
+            <button data-municipio="Granada" class="tab-button active-tab">Granada</button>
+            <button data-municipio="San Martín" class="tab-button">San Martín</button>
+            <button data-municipio="Puerto Gaitán" class="tab-button">Puerto Gaitán</button>
+            <button data-municipio="Puerto Lopez" class="tab-button">Puerto Lopez</button>
+            <button data-municipio="La Macarena" class="tab-button">La Macarena</button>
+        </div>
+
+        <div id="destinos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        </div>
+        
+        <!-- INICIO: SECCIÓN DE CUADRANTES REDISEÑADA -->
+<div id="cuadrantes-container" class="mt-24"> 
+    <div class="text-center mb-12">
+        <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Seguridad</h6>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-dark">Directorio de Cuadrantes de Granada</h1>
+    </div>
+    <div class="max-w-2xl mx-auto mb-10">
+        <div class="relative">
+            <input type="search" id="search-cuadrante" placeholder="Escribe tu barrio para encontrar tu cuadrante..." class="w-full py-4 px-6 rounded-md shadow-md focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300">
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-search"></i></div>
+        </div>
+    </div>
+    <!-- Contenedor para las nuevas tarjetas de cuadrante -->
+    <div id="cuadrantes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+    </div>
+</div>
+<!-- FIN: SECCIÓN DE CUADRANTES REDISEÑADA -->
+        
+    </div> <!-- La etiqueta de cierre del contenedor ahora está aquí, abrazando todo. -->
+</section>
+
+        <!-- SECCIÓN DE RECOMENDACIONES -->
+        <section id="recomendaciones" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                 <div class="text-center mb-12">
+                    <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Consejos</h6>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-dark">Turismo Seguro y Responsable</h1>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="service-item bg-white p-6 rounded shadow-md">
+                        <i class="fa fa-3x fa-child text-primary mb-4"></i>
+                        <h5 class="mb-2 font-bold text-xl">Protección a Menores</h5>
+                        <p class="m-0">Acompaña y supervisa a los niños en todo momento, especialmente en lugares concurridos y balnearios.</p>
+                    </div>
+                     <div class="service-item bg-white p-6 rounded shadow-md">
+                        <i class="fa fa-3x fa-leaf text-primary mb-4"></i>
+                        <h5 class="mb-2 font-bold text-xl">Turismo Responsable</h5>
+                        <p class="m-0">Respeta la fauna y flora local. No alimentes animales silvestres y deposita la basura en su lugar.</p>
+                    </div>
+                     <div class="service-item bg-white p-6 rounded shadow-md">
+                        <i class="fa fa-3x fa-life-ring text-primary mb-4"></i>
+                        <h5 class="mb-2 font-bold text-xl">Seguridad en Balnearios</h5>
+                        <p class="m-0">Sigue las indicaciones de seguridad. La Policía de Turismo realiza controles para tu bienestar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DEL MAPA GLOBAL -->
+        <section id="mapa-global" class="py-20 bg-white">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                 <div class="text-center mb-12">
+                    <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Mapa Interactivo</h6>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-dark">Encuentra Tu Próximo Destino</h1>
+                </div>
+                <div id="main-map" class="h-[500px] md:h-[600px] rounded-lg shadow-xl z-0 border"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer Start -->
+    <footer class="container-fluid footer-custom-bg text-white-50 py-5 px-4 sm:px-6 lg:px-8">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 pt-5">
+            <div>
+                <a href="#inicio" class="navbar-brand">
+                     <h1 class="m-0 text-primary uppercase text-2xl tracking-wider"><i class="fa fa-map-marked-alt mr-2"></i>GOMeta</h1>
+                </a>
+                <p class="mt-4">Inspirando aventuras inolvidables en los Llanos Orientales de Colombia.</p>
+                <h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 3px;">Síguenos</h6>
+                <div class="flex justify-start">
+                    <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary btn-square" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Navegación</h5>
+                <div class="flex flex-col justify-start">
+                    <a class="text-white-50 mb-2 hover:text-white" href="#inicio"><i class="fa fa-angle-right mr-2"></i>Inicio</a>
+                    <a class="text-white-50 mb-2 hover:text-white" href="#destinos"><i class="fa fa-angle-right mr-2"></i>Destinos</a>
+                    <a class="text-white-50 mb-2 hover:text-white" href="#mapa-global"><i class="fa fa-angle-right mr-2"></i>Mapa</a>
+                    <button id="footer-calendario-btn" class="text-left text-white-50 mb-2 hover:text-white"><i class="fa fa-angle-right mr-2"></i>Calendario</button>
+                    <button id="footer-rutas-btn" class="text-left text-white-50 hover:text-white"><i class="fa fa-angle-right mr-2"></i>Rutas</button>
+                </div>
+            </div>
+             <div>
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Municipios</h5>
+                <div class="flex flex-col justify-start">
+                     <a class="text-white-50 mb-2 hover:text-white" href="#" onclick="document.querySelector('[data-municipio=Granada]').click()"><i class="fa fa-angle-right mr-2"></i>Granada</a>
+                    <a class="text-white-50 mb-2 hover:text-white" href="#" onclick="document.querySelector('[data-municipio=\'San Martín\']').click()"><i class="fa fa-angle-right mr-2"></i>San Martín</a>
+                    <a class="text-white-50 mb-2 hover:text-white" href="#" onclick="document.querySelector('[data-municipio=\'Puerto Gaitán\']').click()"><i class="fa fa-angle-right mr-2"></i>Puerto Gaitán</a>
+                    <a class="text-white-50 mb-2 hover:text-white" href="#" onclick="document.querySelector('[data-municipio=\'Puerto Lopez\']').click()"><i class="fa fa-angle-right mr-2"></i>Puerto Lopez</a>
+                    <a class="text-white-50 hover:text-white" href="#" onclick="document.querySelector('[data-municipio=\'La Macarena\']').click()"><i class="fa fa-angle-right mr-2"></i>La Macarena</a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Contacto</h5>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>Departamento de Policía Meta</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>(608) 6726911 Ext. 140</p>
+                <p><i class="fa fa-envelope mr-2"></i>demet.gutur@policia.gov.co</p>
+            </div>
+        </div>
+        <div class="container-fluid border-top py-4 mt-8" style="border-color: rgba(256, 256, 256, .1) !important;">
+            <div class="flex flex-wrap justify-center">
+                <p class="m-0 text-white-50 text-center">&copy; <a href="#" class="text-primary">Portal de Turismo Meta</a>. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+    
+    <!-- ÁREA DE MODALES -->
+    <div id="modal-container" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-[1000] modal-hidden"><div id="modal" class="bg-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col relative transform modal"><button id="close-modal-button" class="absolute top-4 right-4 bg-white/50 p-2 rounded-full text-gray-700 hover:bg-white hover:text-black z-50"><i class="fa fa-times"></i></button><div id="modal-carousel" class="relative w-full h-64 md:h-80 bg-gray-200"><div id="carousel-inner" class="w-full h-full"></div><button id="prev-btn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/50 p-2 rounded-full text-gray-700 hover:bg-white">&lt;</button><button id="next-btn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/50 p-2 rounded-full text-gray-700 hover:bg-white">&gt;</button></div><div class="p-8 overflow-y-auto"><div class="flex justify-between items-start"><h2 id="modal-title" class="text-3xl font-bold mb-2"></h2></div><p id="modal-description" class="text-gray-600 mb-6"></p><div id="modal-video-container" class="mb-8 hidden"><h3 class="text-xl font-semibold mb-4 border-b pb-2">Descubre en Video</h3><div class="aspect-video bg-black rounded-lg overflow-hidden"><iframe id="modal-video-iframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-8"><div><h3 class="text-xl font-semibold mb-4 border-b pb-2">Actividades Recomendadas</h3><ul id="modal-activities" class="space-y-3"></ul></div><div><h3 class="text-xl font-semibold mb-4 border-b pb-2">Ubicación</h3><div id="modal-map" class="h-64 rounded-lg z-0"></div></div></div></div></div></div>
+    <div id="calendario-modal-container" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-[1001] modal-hidden"><div class="bg-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col relative transform ruta-modal"><button id="close-calendario-modal-button" class="absolute top-4 right-4 bg-gray-100 p-2 rounded-full text-gray-700 hover:bg-gray-200 z-50"><i class="fa fa-times"></i></button><div class="p-6 border-b text-center"><h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Eventos</h6><h1 class="text-3xl font-bold">Calendario de Ferias y Fiestas 2025</h1></div><div class="flex-grow overflow-y-auto p-6"><div class="bg-white rounded-lg p-2 sm:p-4 md:p-6"><div class="flex items-center justify-between mb-4"><button id="prev-month" class="p-2 rounded-full hover:bg-gray-100 transition-colors"> <i class="fa fa-angle-left"></i> </button><h2 id="current-month-year" class="text-lg sm:text-xl md:text-2xl font-bold text-center text-gray-800 w-full px-2"></h2><button id="next-month" class="p-2 rounded-full hover:bg-gray-100 transition-colors"> <i class="fa fa-angle-right"></i> </button></div><div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs sm:text-sm font-semibold text-gray-500 mb-2"><div>Dom</div> <div>Lun</div> <div>Mar</div> <div>Mié</div> <div>Jue</div> <div>Vie</div> <div>Sáb</div></div><div id="calendar-grid" class="calendar-grid gap-1 sm:gap-2"></div></div><footer class="text-center mt-6 text-xs sm:text-sm text-gray-500"> <p>Datos extraídos del calendario oficial. Meta, ¡Somos la ruta natural!</p> </footer></div></div></div>
+    <div id="rutas-modal-container" class="fixed inset-0 bg-black/70 flex items-center justify-center p-0 md:p-4 z-[1001] modal-hidden"><div class="bg-gray-100 rounded-none md:rounded-lg shadow-2xl w-full h-full md:max-w-7xl md:max-h-[90vh] overflow-hidden flex flex-col relative transform ruta-modal"><button id="close-rutas-modal-button" class="absolute top-4 right-4 bg-gray-200 p-2 rounded-full text-gray-700 hover:bg-gray-300 z-50"><i class="fa fa-times"></i></button><div class="flex-shrink-0 border-b bg-white px-6 pt-4"><div class="flex space-x-8"><button id="tab-sugeridas" class="tab-button-rutas py-3 px-1 font-semibold text-gray-700 active">Rutas Sugeridas</button><button id="tab-mi-ruta" class="tab-button-rutas py-3 px-1 font-semibold text-gray-500">Mi Ruta Personalizada</button></div></div><div id="content-sugeridas" class="flex-grow flex flex-col overflow-hidden"><header class="flex-shrink-0 text-center p-4 md:p-6 z-10"><h1 id="main-title" class="text-2xl md:text-3xl font-bold text-gray-900"></h1><p id="main-subtitle" class="text-md md:text-lg text-primary font-semibold mt-1"></p><nav id="route-menu" class="mt-4 flex flex-wrap justify-center gap-2"></nav></header><main class="flex-grow md:grid md:grid-cols-2 md:gap-8 lg:grid-cols-5 p-4 md:p-6 pt-0 overflow-hidden"><div class="lg:col-span-2 h-full flex flex-col"><div class="bg-white rounded-xl shadow-lg p-4 h-full flex flex-col"><div id="route-summary-sugeridas" class="text-center text-gray-600 mb-4 text-sm"></div><div id="map" class="flex-grow rounded-lg z-0 min-h-[300px] md:min-h-0"></div></div></div><div id="route-content" class="lg:col-span-3 mt-10 md:mt-0 hidden md:block h-full overflow-y-auto pr-4"></div></main></div><div id="content-mi-ruta" class="hidden flex-grow flex flex-col overflow-hidden"><div class="p-6 border-b flex-shrink-0 flex flex-wrap justify-between items-center gap-4"><div><h2 class="text-3xl font-bold text-dark">Mi Aventura por el Meta</h2><p id="ruta-summary" class="text-gray-600">Aquí están tus lugares. ¡Calcula la ruta para ver las distancias!</p></div><button id="calcular-ruta-btn" class="btn btn-primary flex items-center space-x-2 disabled:opacity-50"><i class="fa fa-route"></i><span>Calcular Ruta</span></button></div><div class="flex-grow grid grid-cols-1 lg:grid-cols-3 h-full overflow-hidden"><div class="lg:col-span-1 h-full overflow-y-auto p-4 bg-white border-r"><ul id="ruta-list" class="space-y-3"></ul></div><div class="lg:col-span-2 h-full"><div id="ruta-map" class="w-full h-full z-0"></div></div></div></div><div id="mobile-info-panel" class="md:hidden"><div id="mobile-panel-handle"></div><button id="mobile-panel-close" aria-label="Cerrar panel">&times;</button><div id="mobile-panel-content"></div></div></div></div>
+    <div id="event-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-[1002] modal-hidden"><div id="modal-content" class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 transform scale-95 flex flex-col max-h-[85vh]"><div class="flex-shrink-0 flex items-center justify-between mb-4"><h3 id="modal-date" class="text-lg font-bold text-gray-900"></h3><button id="close-modal" class="p-2 rounded-full hover:bg-gray-200 transition-colors"> <i class="fa fa-times text-gray-600"></i> </button></div><div id="modal-body" class="flex-grow overflow-y-auto space-y-4 pr-2"></div></div></div>
+    
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top" style="display: none;"><i class="fa fa-angle-double-up"></i></a>
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App Script -->
+    <script src="js/main.js"></script>
+	<!-- INICIO: Widget de Asistente de Conversación ElevenLabs -->
+<elevenlabs-convai agent-id="agent_6901k529fkzqfwmbb6a2metqr1mt"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<!-- FIN: Widget de Asistente de Conversación ElevenLabs -->
+</body>
+</html>

@@ -1,0 +1,1132 @@
+/* =========================================================
+   BLOQUE FINAL – MENÚ SUPERIOR CENTRADO Y UNIFORME
+   ========================================================= */
+
+/* 0. Variables rápidas */
+:root {
+  --hover: #8EBB53;
+  --dark: #0f172b;
+  --light: #ffffff;
+  --text-dark: #212121;
+}
+
+/* 1. Navbar siempre blanco y delgado */
+.nav-bar {
+  background: var(--light) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+}
+
+/* 2. Grid de 3 columnas: [logo][centro][vacío] */
+@media (min-width: 992px) {
+  .navbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 80px; /* altura fija para vertical-align */
+    padding: 0 1.5rem;
+  }
+
+  .navbar-brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  #navbarCollapse {
+    grid-column: 2;
+    justify-self: center;
+    flex-grow: 0 !important;
+  }
+}
+
+/* 3. Contenedor de ítems: espaciado uniforme */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem; /* ← separación entre Inicio / Destinos / etc. */
+  margin: 0 !important;
+  padding: 0;
+  list-style: none;
+}
+
+/* 4. Estilo común para <a> y <button> */
+.navbar-nav .nav-link,
+.navbar-nav .nav-link.btn-like {
+  position: relative;
+  padding: .4rem 0; /* solo vertical, el gap hace el resto */
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+
+/* 5. Hover + activo */
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.btn-like:hover {
+  color: var(--hover);
+}
+
+/* 6. Línea verde animada (todos) */
+.navbar-nav .nav-link::after,
+.navbar-nav .nav-link.btn-like::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: var(--hover);
+  transform: translateX(-50%);
+  transition: width .35s cubic-bezier(.25,.8,.25,1);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after,
+.navbar-nav .nav-link.btn-like:hover::after {
+  width: 100%;
+}
+
+/* 7. Micro-sombra opcional al hover */
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.btn-like:hover {
+  filter: drop-shadow(0 2px 4px rgba(142,187,83,.25));
+}
+
+/* 8. Botón hamburguesa (móvil) */
+.navbar-toggler {
+  grid-column: 3;
+  justify-self: end;
+  border-color: var(--hover);
+  color: var(--hover);
+  transition: transform .2s;
+}
+.navbar-toggler:active {
+  transform: scale(.92);
+}
+
+/* 9. Menú desplegable móvil (coherente) */
+#mobile-menu {
+  background: var(--light);
+  border-top: 1px solid #eaeaea;
+}
+#mobile-menu a,
+#mobile-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--text-dark);
+  padding: .9rem 1rem;
+  border-bottom: 1px solid #f2f2f2;
+  transition: background .2s;
+}
+#mobile-menu a:hover,
+#mobile-menu button:hover {
+  background: rgba(142,187,83,.08);
+  color: var(--hover);
+}
+
+/* resto de tus estilos permanece igual */
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background-color: #fff;
+    color: var(--text-light);
+}
+
+.bg-dark-blue {
+    background-color: var(--dark);
+}
+
+.bg-footer-dark {
+    background-color: var(--footer-dark);
+}
+
+/* Tipografía y Títulos */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+}
+.text-primary { color: var(--primary) !important; }
+.text-dark { color: var(--dark) !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Botones */
+.btn { display: inline-block; font-weight: 600; text-align: center; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.75rem 1.5rem; font-size: 1rem; line-height: 1.5; border-radius: 0.25rem; transition: all 0.3s ease; }
+.btn-primary { color: #fff; background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-lg-square { width: 46px; height: 46px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.back-to-top { position: fixed; right: 45px; bottom: 45px; z-index: 99; }
+
+/* ===== CORRECCIÓN Y MEJORAS ENCABEZADO Y NAVEGACIÓN ===== */
+.nav-bar { 
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    transition: all .5s ease; 
+}
+.nav-bar.nav-sticky { 
+    position: fixed; 
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+.navbar { padding: 1rem 1.5rem; }
+
+@media (min-width: 992px) {
+    .navbar { 
+        padding: 0; 
+        width: 100%;
+        display: flex;
+        justify-content: center; /* Centra el contenido del navbar */
+    }
+    #navbarCollapse {
+        flex-grow: 0; /* Evita que el menú ocupe todo el espacio */
+    }
+    .navbar-nav {
+        justify-content: center;
+        width: 100%;
+    }
+    .navbar .nav-item .nav-link {
+        padding: 1.75rem 1.5rem; /* Aumentado el padding para más espacio y centrado vertical */
+        font-weight: 600; /* Un poco más de grosor a la fuente */
+        outline: none;
+        color: #fff; /* Color inicial sobre el video (blanco) */
+        position: relative;
+        transition: color 0.3s ease;
+        text-transform: uppercase; /* Estilo más formal */
+        letter-spacing: 0.5px; /* Mejorar legibilidad */
+        font-size: 0.9rem; /* Ajuste de tamaño */
+    }
+    /* Efecto de línea inferior animada */
+    .navbar .nav-item .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 1.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #8EBB53;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .navbar .nav-item .nav-link:hover::after,
+    .navbar .nav-item .nav-link.active::after {
+        width: 60%;
+    }
+    .navbar .nav-item .nav-link:hover, 
+    .navbar .nav-item .nav-link.active {
+        color: #8EBB53;
+    }
+    /* Estilos cuando el menú es pegajoso */
+    .nav-sticky .nav-link {
+        color: var(--text-dark) !important;
+    }
+    .nav-sticky .nav-link:hover, 
+    .nav-sticky .nav-link.active {
+         color: #8EBB53 !important;
+    }
+    .nav-sticky .navbar-brand span {
+        color: var(--text-dark);
+    }
+}
+.navbar-toggler { border-radius: .25rem; border-color: rgba(0,0,0,.1); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+
+/* Estilos Pestañas de Municipios */
+.tab-button {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+    color: var(--text-light);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.tab-button:hover { color: var(--primary); border-color: var(--primary); }
+.tab-button.active-tab { background-color: var(--primary); color: white; border-color: var(--primary); }
+
+/* Estilos Tarjetas de Destino */
+.destination-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+}
+.destination-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+.destination-card .card-image-wrapper { position: relative; }
+.destination-card .tag { position: absolute; top: 1rem; left: 1rem; background-color: var(--primary); color: white; padding: 0.25rem 0.75rem; font-size: 0.8rem; border-radius: 99px; font-weight: 500; }
+.add-to-route-btn { background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px); border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.add-to-route-btn.in-route { background-color: var(--primary); color: white; }
+.destination-card .card-body { padding: 1.5rem; }
+.destination-card .card-footer { padding: 1rem 1.5rem; border-top: 1px solid #f0f0f0; }
+
+/* Estilos Tarjetas de Cuadrantes */
+.cuadrante-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.cuadrante-card-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+.cuadrante-card-button:hover { opacity: 0.9; }
+.cuadrante-card-button.secondary { background-color: #e9ecef; color: var(--text-dark); }
+.cuadrante-card-button.secondary:hover { background-color: #d1d5db; }
+
+/* Estilos de la sección de servicios/recomendaciones */
+.service-item { transition: .5s; }
+.service-item:hover { transform: translateY(-10px); }
+
+/* Footer */
+footer.footer-custom-bg {
+    background-color: var(--footer-dark);
+}
+footer.footer-custom-bg .text-white-50 {
+    color: rgba(255, 255, 255, 0.6);
+}
+.btn-square { width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: normal; border-radius: 2px; }
+.btn-outline-primary { border: 1px solid var(--primary); color: var(--primary); }
+.btn-outline-primary:hover { background: var(--primary); color: white; }
+
+/* Estilos Genéricos y de Modales */
+.modal-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+.modal-visible { visibility: visible; opacity: 1; pointer-events: auto; }
+.barrios-list { transition: max-height 0.5s ease-in-out; max-height: 0; overflow: hidden; }
+.barrios-visible { max-height: 500px; }
+#ruta-counter { position: absolute; top: 1rem; right: 0.5rem; background-color: var(--primary); color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: bold; transform: scale(0); transition: transform 0.2s ease; }
+#ruta-counter.visible { transform: scale(1); }
+.leaflet-routing-container { display: none; }
+.custom-div-icon { border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 32px !important; height: 32px !important; }
+.aspect-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+.aspect-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/*
+========================================
+ESTILOS ADAPTADOS DE LA PLANTILLA "VITOUR"
+========================================
+*/
+
+:root {
+    --primary: #82b440; /* Verde principal de Vitour */
+    --dark: #0f172b;    /* Azul oscuro de Vitour */
+    --footer-dark: #1D231F; /* Color para el footer */
+    --light: #f8f9fa;
+    --text-dark: #212121;
+    --text-light: #656565;
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background-color: #fff;
+    color: var(--text-light);
+}
+
+.bg-dark-blue {
+    background-color: var(--dark);
+}
+
+/* Tipografía y Títulos */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+}
+.text-primary { color: var(--primary) !important; }
+.text-dark { color: var(--dark) !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Botones */
+.btn { display: inline-block; font-weight: 600; text-align: center; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.75rem 1.5rem; font-size: 1rem; line-height: 1.5; border-radius: 0.25rem; transition: all 0.3s ease; }
+.btn-primary { color: #fff; background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-lg-square { width: 46px; height: 46px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.back-to-top { position: fixed; right: 45px; bottom: 45px; z-index: 99; }
+
+/* ===== CORRECCIÓN Y MEJORAS ENCABEZADO Y NAVEGACIÓN ===== */
+.nav-bar { 
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    transition: all .5s ease; 
+}
+.nav-bar.nav-sticky { 
+    position: fixed; 
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+.navbar { padding: 1rem 1.5rem; }
+
+@media (min-width: 992px) {
+    .navbar { 
+        padding: 0; 
+        display: flex;
+        justify-content: center; /* Centra los elementos flexibles (el menú) */
+        align-items: center;
+        position: relative; /* Necesario para posicionar la marca de forma absoluta */
+    }
+    .navbar-brand {
+        position: absolute;
+        left: 1.5rem; /* Ajusta según el padding del contenedor padre */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    #navbarCollapse {
+      /* No se necesita flex-grow, el contenedor ya está centrado */
+    }
+    .navbar-nav {
+      /* No se necesita width: 100% */
+    }
+    .navbar .nav-item .nav-link {
+        padding: 1.75rem 1.5rem; /* Aumentado el padding para más espacio y centrado vertical */
+        font-weight: 600; /* Un poco más de grosor a la fuente */
+        outline: none;
+        color: #fff; /* Color inicial sobre el video (blanco) */
+        position: relative;
+        transition: color 0.3s ease;
+        text-transform: uppercase; /* Estilo más formal */
+        letter-spacing: 0.5px; /* Mejorar legibilidad */
+        font-size: 0.9rem; /* Ajuste de tamaño */
+    }
+    /* Efecto de línea inferior animada */
+    .navbar .nav-item .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 1.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #8EBB53;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .navbar .nav-item .nav-link:hover::after,
+    .navbar .nav-item .nav-link.active::after {
+        width: 60%;
+    }
+    .navbar .nav-item .nav-link:hover, 
+    .navbar .nav-item .nav-link.active {
+        color: #8EBB53;
+    }
+    /* Estilos cuando el menú es pegajoso */
+    .nav-sticky .nav-link {
+        color: var(--text-dark) !important;
+    }
+    .nav-sticky .nav-link:hover, 
+    .nav-sticky .nav-link.active {
+         color: #8EBB53 !important;
+    }
+    .nav-sticky .navbar-brand span {
+        color: var(--text-dark) !important;
+    }
+}
+.navbar-toggler { border-radius: .25rem; border-color: rgba(0,0,0,.1); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+
+/* Estilos Pestañas de Municipios */
+.tab-button {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+    color: var(--text-light);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.tab-button:hover { color: var(--primary); border-color: var(--primary); }
+.tab-button.active-tab { background-color: var(--primary); color: white; border-color: var(--primary); }
+
+/* Estilos Tarjetas de Destino */
+.destination-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+}
+.destination-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+.destination-card .card-image-wrapper { position: relative; }
+.destination-card .tag { position: absolute; top: 1rem; left: 1rem; background-color: var(--primary); color: white; padding: 0.25rem 0.75rem; font-size: 0.8rem; border-radius: 99px; font-weight: 500; }
+.add-to-route-btn { background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px); border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.add-to-route-btn.in-route { background-color: var(--primary); color: white; }
+.destination-card .card-body { padding: 1.5rem; }
+.destination-card .card-footer { padding: 1rem 1.5rem; border-top: 1px solid #f0f0f0; }
+
+/* Estilos Tarjetas de Cuadrantes */
+.cuadrante-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.cuadrante-card-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+.cuadrante-card-button:hover { opacity: 0.9; }
+.cuadrante-card-button.secondary { background-color: #e9ecef; color: var(--text-dark); }
+.cuadrante-card-button.secondary:hover { background-color: #d1d5db; }
+
+/* Estilos de la sección de servicios/recomendaciones */
+.service-item { transition: .5s; }
+.service-item:hover { transform: translateY(-10px); }
+
+/* Footer */
+footer.footer-custom-bg {
+    background-color: var(--footer-dark);
+}
+footer.footer-custom-bg .text-white-50 {
+    color: rgba(255, 255, 255, 0.6);
+}
+.btn-square { width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: normal; border-radius: 2px; }
+.btn-outline-primary { border: 1px solid var(--primary); color: var(--primary); }
+.btn-outline-primary:hover { background: var(--primary); color: white; }
+
+/* Estilos Genéricos y de Modales */
+.modal-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+.modal-visible { visibility: visible; opacity: 1; pointer-events: auto; }
+.barrios-list { transition: max-height 0.5s ease-in-out; max-height: 0; overflow: hidden; }
+.barrios-visible { max-height: 500px; }
+#ruta-counter { position: absolute; top: 1rem; right: 0.5rem; background-color: var(--primary); color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: bold; transform: scale(0); transition: transform 0.2s ease; }
+#ruta-counter.visible { transform: scale(1); }
+.leaflet-routing-container { display: none; }
+.custom-div-icon { border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 32px !important; height: 32px !important; }
+.aspect-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+.aspect-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/*
+========================================
+ESTILOS ADAPTADOS DE LA PLANTILLA "VITOUR"
+========================================
+*/
+
+:root {
+    --primary: #82b440; /* Verde principal de Vitour */
+    --dark: #0f172b;    /* Azul oscuro de Vitour */
+    --footer-dark: #1D231F; /* Color para el footer */
+    --light: #f8f9fa;
+    --text-dark: #212121;
+    --text-light: #656565;
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background-color: #fff;
+    color: var(--text-light);
+}
+
+.bg-dark-blue {
+    background-color: var(--dark);
+}
+
+/* Tipografía y Títulos */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+}
+.text-primary { color: var(--primary) !important; }
+.text-dark { color: var(--dark) !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Botones */
+.btn { display: inline-block; font-weight: 600; text-align: center; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.75rem 1.5rem; font-size: 1rem; line-height: 1.5; border-radius: 0.25rem; transition: all 0.3s ease; }
+.btn-primary { color: #fff; background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-lg-square { width: 46px; height: 46px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.back-to-top { position: fixed; right: 45px; bottom: 45px; z-index: 99; }
+
+/* ===== CORRECCIÓN Y MEJORAS ENCABEZADO Y NAVEGACIÓN ===== */
+.nav-bar { 
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    transition: all .5s ease; 
+}
+.nav-bar.nav-sticky { 
+    position: fixed; 
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+.navbar { padding: 1rem 1.5rem; }
+
+@media (min-width: 992px) {
+    .navbar { 
+        padding: 0; 
+        display: flex;
+        justify-content: center; /* Centra los elementos flexibles (el menú) */
+        align-items: center;
+        position: relative; /* Necesario para posicionar la marca de forma absoluta */
+    }
+    .navbar-brand {
+        position: absolute;
+        left: 1.5rem; /* Ajusta según el padding del contenedor padre */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    #navbarCollapse {
+      /* No se necesita flex-grow, el contenedor ya está centrado */
+    }
+    .navbar-nav {
+      /* No se necesita width: 100% */
+    }
+    .navbar .nav-item .nav-link {
+        padding: 1.75rem 1.5rem; /* Aumentado el padding para más espacio y centrado vertical */
+        font-weight: 600; /* Un poco más de grosor a la fuente */
+        outline: none;
+        color: #fff; /* Color inicial sobre el video (blanco) */
+        position: relative;
+        transition: color 0.3s ease;
+        text-transform: uppercase; /* Estilo más formal */
+        letter-spacing: 0.5px; /* Mejorar legibilidad */
+        font-size: 0.9rem; /* Ajuste de tamaño */
+    }
+    /* Efecto de línea inferior animada */
+    .navbar .nav-item .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 1.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #8EBB53;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .navbar .nav-item .nav-link:hover::after,
+    .navbar .nav-item .nav-link.active::after {
+        width: 60%;
+    }
+    .navbar .nav-item .nav-link:hover, 
+    .navbar .nav-item .nav-link.active {
+        color: #8EBB53;
+    }
+    /* Estilos cuando el menú es pegajoso */
+    .nav-sticky .nav-link {
+        color: var(--text-dark) !important;
+    }
+    .nav-sticky .nav-link:hover, 
+    .nav-sticky .nav-link.active {
+         color: #8EBB53 !important;
+    }
+    .nav-sticky .navbar-brand span {
+        color: var(--text-dark) !important;
+    }
+}
+.navbar-toggler { border-radius: .25rem; border-color: rgba(0,0,0,.1); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+
+/* Estilos Pestañas de Municipios */
+.tab-button {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+    color: var(--text-light);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.tab-button:hover { color: var(--primary); border-color: var(--primary); }
+.tab-button.active-tab { background-color: var(--primary); color: white; border-color: var(--primary); }
+
+/* Estilos Tarjetas de Destino */
+.destination-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+}
+.destination-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+.destination-card .card-image-wrapper { position: relative; }
+.destination-card .tag { position: absolute; top: 1rem; left: 1rem; background-color: var(--primary); color: white; padding: 0.25rem 0.75rem; font-size: 0.8rem; border-radius: 99px; font-weight: 500; }
+.add-to-route-btn { background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px); border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.add-to-route-btn.in-route { background-color: var(--primary); color: white; }
+.destination-card .card-body { padding: 1.5rem; }
+.destination-card .card-footer { padding: 1rem 1.5rem; border-top: 1px solid #f0f0f0; }
+
+/* Estilos Tarjetas de Cuadrantes */
+.cuadrante-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.cuadrante-card-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+.cuadrante-card-button:hover { opacity: 0.9; }
+.cuadrante-card-button.secondary { background-color: #e9ecef; color: var(--text-dark); }
+.cuadrante-card-button.secondary:hover { background-color: #d1d5db; }
+
+/* Estilos de la sección de servicios/recomendaciones */
+.service-item { transition: .5s; }
+.service-item:hover { transform: translateY(-10px); }
+
+/* Footer */
+footer.footer-custom-bg {
+    background-color: var(--footer-dark);
+}
+footer.footer-custom-bg .text-white-50 {
+    color: rgba(255, 255, 255, 0.6);
+}
+.btn-square { width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: normal; border-radius: 2px; }
+.btn-outline-primary { border: 1px solid var(--primary); color: var(--primary); }
+.btn-outline-primary:hover { background: var(--primary); color: white; }
+
+/* Estilos Genéricos y de Modales */
+.modal-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+.modal-visible { visibility: visible; opacity: 1; pointer-events: auto; }
+.barrios-list { transition: max-height 0.5s ease-in-out; max-height: 0; overflow: hidden; }
+.barrios-visible { max-height: 500px; }
+#ruta-counter { position: absolute; top: 1rem; right: 0.5rem; background-color: var(--primary); color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: bold; transform: scale(0); transition: transform 0.2s ease; }
+#ruta-counter.visible { transform: scale(1); }
+.leaflet-routing-container { display: none; }
+.custom-div-icon { border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 32px !important; height: 32px !important; }
+.aspect-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+.aspect-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/*
+========================================
+ESTILOS ADAPTADOS DE LA PLANTILLA "VITOUR"
+========================================
+*/
+
+:root {
+    --primary: #82b440; /* Verde principal de Vitour */
+    --dark: #0f172b;    /* Azul oscuro de Vitour */
+    --footer-dark: #1D231F; /* Color para el footer */
+    --light: #f8f9fa;
+    --text-dark: #212121;
+    --text-light: #656565;
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background-color: #fff;
+    color: var(--text-light);
+}
+
+.bg-dark-blue {
+    background-color: var(--dark);
+}
+
+/* Tipografía y Títulos */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+}
+.text-primary { color: var(--primary) !important; }
+.text-dark { color: var(--dark) !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Botones */
+.btn { display: inline-block; font-weight: 600; text-align: center; vertical-align: middle; user-select: none; border: 1px solid transparent; padding: 0.75rem 1.5rem; font-size: 1rem; line-height: 1.5; border-radius: 0.25rem; transition: all 0.3s ease; }
+.btn-primary { color: #fff; background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-lg-square { width: 46px; height: 46px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.back-to-top { position: fixed; right: 45px; bottom: 45px; z-index: 99; }
+
+/* ===== CORRECCIÓN Y MEJORAS ENCABEZADO Y NAVEGACIÓN ===== */
+.nav-bar { 
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    transition: all .5s ease; 
+}
+.nav-bar.nav-sticky { 
+    position: fixed; 
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+.navbar { padding: 1rem 1.5rem; }
+
+@media (min-width: 992px) {
+    .navbar { 
+        padding: 0; 
+        display: flex;
+        justify-content: center; /* Centra los elementos flexibles (el menú) */
+        align-items: center;
+        position: relative; /* Necesario para posicionar la marca de forma absoluta */
+    }
+    .navbar-brand {
+        position: absolute;
+        left: 1.5rem; /* Ajusta según el padding del contenedor padre */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    #navbarCollapse {
+      /* No se necesita flex-grow, el contenedor ya está centrado */
+    }
+    .navbar-nav {
+      /* No se necesita width: 100% */
+    }
+    .navbar .nav-item .nav-link {
+        padding: 2.5rem 1.5rem; /* Aumentado el padding para más espacio y centrado vertical */
+        font-weight: 600; /* Un poco más de grosor a la fuente */
+        outline: none;
+        color: #fff; /* Color inicial sobre el video (blanco) */
+        position: relative;
+        transition: color 0.3s ease;
+        text-transform: uppercase; /* Estilo más formal */
+        letter-spacing: 0.5px; /* Mejorar legibilidad */
+        font-size: 0.9rem; /* Ajuste de tamaño */
+    }
+    /* Efecto de línea inferior animada */
+    .navbar .nav-item .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 1.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #8EBB53;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .navbar .nav-item .nav-link:hover::after,
+    .navbar .nav-item .nav-link.active::after {
+        width: 60%;
+    }
+    .navbar .nav-item .nav-link:hover, 
+    .navbar .nav-item .nav-link.active {
+        color: #8EBB53;
+    }
+    /* Estilos cuando el menú es pegajoso */
+    .nav-sticky .nav-link {
+        color: var(--text-dark) !important;
+    }
+    .nav-sticky .nav-link:hover, 
+    .nav-sticky .nav-link.active {
+         color: #8EBB53 !important;
+    }
+    .nav-sticky .navbar-brand span {
+        color: var(--text-dark) !important;
+    }
+}
+.navbar-toggler { border-radius: .25rem; border-color: rgba(0,0,0,.1); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+
+/* Estilos Pestañas de Municipios */
+.tab-button {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+    color: var(--text-light);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.tab-button:hover { color: var(--primary); border-color: var(--primary); }
+.tab-button.active-tab { background-color: var(--primary); color: white; border-color: var(--primary); }
+
+/* Estilos Tarjetas de Destino */
+.destination-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+}
+.destination-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+.destination-card .card-image-wrapper { position: relative; }
+.destination-card .tag { position: absolute; top: 1rem; left: 1rem; background-color: var(--primary); color: white; padding: 0.25rem 0.75rem; font-size: 0.8rem; border-radius: 99px; font-weight: 500; }
+.add-to-route-btn { background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px); border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.add-to-route-btn.in-route { background-color: var(--primary); color: white; }
+.destination-card .card-body { padding: 1.5rem; }
+.destination-card .card-footer { padding: 1rem 1.5rem; border-top: 1px solid #f0f0f0; }
+
+/* Estilos Tarjetas de Cuadrantes */
+.cuadrante-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.cuadrante-card-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+.cuadrante-card-button:hover { opacity: 0.9; }
+.cuadrante-card-button.secondary { background-color: #e9ecef; color: var(--text-dark); }
+.cuadrante-card-button.secondary:hover { background-color: #d1d5db; }
+
+/* Estilos de la sección de servicios/recomendaciones */
+.service-item { transition: .5s; }
+.service-item:hover { transform: translateY(-10px); }
+
+/* Footer */
+footer.footer-custom-bg {
+    background-color: var(--footer-dark);
+}
+footer.footer-custom-bg .text-white-50 {
+    color: rgba(255, 255, 255, 0.6);
+}
+.btn-square { width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: normal; border-radius: 2px; }
+.btn-outline-primary { border: 1px solid var(--primary); color: var(--primary); }
+.btn-outline-primary:hover { background: var(--primary); color: white; }
+
+/* Estilos Genéricos y de Modales */
+.modal-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+.modal-visible { visibility: visible; opacity: 1; pointer-events: auto; }
+.barrios-list { transition: max-height 0.5s ease-in-out; max-height: 0; overflow: hidden; }
+.barrios-visible { max-height: 500px; }
+#ruta-counter { position: absolute; top: 1rem; right: 0.5rem; background-color: var(--primary); color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: bold; transform: scale(0); transition: transform 0.2s ease; }
+#ruta-counter.visible { transform: scale(1); }
+.leaflet-routing-container { display: none; }
+.custom-div-icon { border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 32px !important; height: 32px !important; }
+.aspect-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+.aspect-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/*
+========================================
+NUEVO: ESTILOS PARA EL EFECTO DE CURSOR
+========================================
+*/
+
+/* Color del texto que se escribe */
+#typed-text {
+    color: #7BA53E;
+}
+
+/* Estilo del cursor que parpadea */
+#typed-text::after {
+    content: '|'; /* Este es el caracter del cursor */
+    display: inline-block;
+    margin-left: 0.2rem;
+    animation: blink 0.7s infinite; /* Aplica la animación de parpadeo */
+    color: var(--primary); /* Usa el color verde principal del cursor */
+}
+
+/* Definición de la animación de parpadeo */
+@keyframes blink {
+    0% { opacity: 1; }
+    49% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* ===== CENTRADO REAL DEL MENÚ ===== */
+@media (min-width: 992px) {
+  .navbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr; /* [logo][centro][vacio] */
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* logo a la izquierda */
+  .navbar-brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  /* menú en el centro */
+  #navbarCollapse {
+    grid-column: 2;
+    justify-self: center; /* << aquí se centra */
+    flex-grow: 0 !important; /* anula flex */
+  }
+
+  /* opcional: si quieres el menú como flex interno */
+  .navbar-nav {
+    margin: 0 !important;
+  }
+}
+/*
+==================================================
+== ESTILOS PARA EL NUEVO MENÚ LATERAL Y ANIMACIÓN ==
+==================================================
+*/
+
+/* 1. Ocultar el menú de texto antiguo en móvil */
+#mobile-menu {
+    display: none !important;
+}
+
+/* 2. Estilos para el overlay oscuro cuando está activo */
+#menu-overlay.open {
+    display: block;
+    opacity: 1;
+}
+
+/* 3. Estilos para el panel lateral cuando está activo */
+#side-menu.open {
+    transform: translateX(0);
+}
+
+/* 4. Estilos de color para el botón hamburguesa */
+#mobile-menu-button {
+    color: white; /* Color inicial (blanco) */
+}
+#mobile-menu-button.scrolled {
+    color: var(--text-dark); /* Color al hacer scroll (oscuro) */
+}
+
+/* 5. La magia de la animación del botón (Hamburguesa a X) */
+#mobile-menu-button.open #line1 {
+    transform: translateY(8px) rotate(45deg); /* Ajuste de la distancia */
+}
+#mobile-menu-button.open #line2 {
+    opacity: 0;
+}
+#mobile-menu-button.open #line3 {
+    transform: translateY(-8px) rotate(-45deg); /* Ajuste de la distancia */
+    margin-top: 0;
+}
+
+/*
+==================================================
+==   REDISÉÑO DEL DIRECTORIO DE CUADRANTES      ==
+==================================================
+*/
+
+.cuadrante-card-new {
+    background-color: white;
+    border-radius: 0.75rem; /* Bordes más redondeados */
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -2px rgba(0,0,0,.05);
+    overflow: hidden; /* Importante para que el acordeón no se salga */
+    transition: all 0.3s ease-in-out;
+}
+
+.cuadrante-card-new:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+}
+
+.accordion-header {
+    cursor: pointer;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+.accordion-header:hover {
+    background-color: #f9fafb; /* Un sutil hover */
+}
+
+.accordion-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.accordion-header .icon-toggle {
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    color: var(--primary);
+}
+
+.accordion-header.open .icon-toggle {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.accordion-content.open {
+    max-height: 500px; /* Altura suficiente para la lista de barrios */
+}
+
+.barrios-list-new {
+    padding: 0 1.25rem 1.25rem 1.25rem;
+    border-top: 1px solid #f3f4f6;
+    background-color: #f9fafb;
+}
+
+.barrios-list-new h4 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    margin-top: 1rem;
+}
+
+.barrios-list-new ul {
+    list-style-position: inside;
+    color: var(--text-light);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+.cuadrante-actions {
+    padding: 1rem 1.25rem;
+    background-color: #f9fafb;
+    border-top: 1px solid #f3f4f6;
+}
+
+.special-card {
+    border-left: 4px solid var(--primary);
+}
